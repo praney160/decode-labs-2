@@ -1,0 +1,67 @@
+# ============================================
+# DecodeLabs Internship Project 2
+# Basic Encryption & Decryption (Caesar Cipher)
+# Author: Your Name
+# ============================================
+
+def encrypt(text, shift):
+    encrypted = ""
+
+    for char in text:
+        if char.isalpha():
+            ascii_offset = 65 if char.isupper() else 97
+            encrypted += chr((ord(char) - ascii_offset + shift) % 26 + ascii_offset)
+        else:
+            encrypted += char
+
+    return encrypted
+
+
+def decrypt(text, shift):
+    return encrypt(text, -shift)
+
+
+def main():
+
+    print("=" * 45)
+    print("     DecodeLabs Encryption Tool")
+    print("=" * 45)
+
+    while True:
+
+        print("\n1. Encrypt")
+        print("2. Decrypt")
+        print("3. Exit")
+
+        choice = input("\nChoose an option: ")
+
+        if choice == "1":
+            text = input("\nEnter text: ")
+            shift = int(input("Enter Shift Key: "))
+
+            encrypted = encrypt(text, shift)
+
+            print("\nEncrypted Text")
+            print("-" * 20)
+            print(encrypted)
+
+        elif choice == "2":
+            text = input("\nEnter encrypted text: ")
+            shift = int(input("Enter Shift Key: "))
+
+            decrypted = decrypt(text, shift)
+
+            print("\nDecrypted Text")
+            print("-" * 20)
+            print(decrypted)
+
+        elif choice == "3":
+            print("\nThank you for using DecodeLabs Encryption Tool.")
+            break
+
+        else:
+            print("\nInvalid Choice! Try Again.")
+
+
+if __name__ == "__main__":
+    main()
